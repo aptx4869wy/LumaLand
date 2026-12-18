@@ -1,0 +1,322 @@
+.list {
+  padding-bottom: 132px;
+}
+
+/* ---------- 页头 ---------- */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 2px 20px;
+}
+.head__eyebrow {
+  color: var(--ll-ink-3);
+  letter-spacing: 1.6px;
+}
+.head__title {
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+  letter-spacing: -1.4px;
+  color: var(--ll-ink);
+}
+.head__sub {
+  font-size: var(--fs-base);
+  color: var(--ll-ink-2);
+}
+
+/* ---------- 搜索 ---------- */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: var(--r-md);
+  background: var(--ll-surface);
+  box-shadow: inset 0 0 0 1px var(--ll-line-strong);
+  transition: box-shadow var(--d-btn) var(--ease-out);
+}
+.search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: var(--fs-base);
+  color: var(--ll-ink);
+}
+.search__placeholder {
+  color: var(--ll-ink-3);
+}
+.search__clear {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ll-blue-mist);
+}
+/* 视觉保持 18px，但把可点击区域扩到 44px */
+.search__clear::after {
+  content: '';
+  position: absolute;
+  left: -13px;
+  right: -13px;
+  top: -13px;
+  bottom: -13px;
+}
+
+/* ---------- 筛选 ---------- */
+.filters {
+  margin-top: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.chips-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+.chips {
+  display: inline-flex;
+  gap: var(--sp-2);
+  padding-right: var(--sp-4);
+}
+.chip--hover {
+  opacity: 0.7;
+}
+.province {
+  align-self: flex-start;
+}
+
+/* ---------- 结果栏 ---------- */
+.result-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: var(--sp-6) 0 var(--sp-2);
+  padding: 0 2px;
+}
+.result-bar__left {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.result-bar__label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  color: var(--ll-ink-2);
+}
+.result-bar__count {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  letter-spacing: -0.8px;
+  color: var(--ll-ink);
+  font-variant-numeric: tabular-nums;
+}
+.result-bar__unit {
+  font-size: var(--fs-sm);
+  color: var(--ll-ink-3);
+}
+.result-bar__clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  padding: 0 2px;
+  color: var(--ll-blue);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+}
+
+/* ---------- 时间轴 ---------- */
+.group {
+  position: relative;
+  padding-left: 24px;
+}
+.group + .group {
+  margin-top: 20px;
+}
+.group::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 14px;
+  bottom: -24px;
+  width: 1px;
+  background: var(--ll-line-strong);
+}
+.group:last-child::before {
+  bottom: 12px;
+}
+.group__head {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 10px;
+}
+.group__dot {
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ll-ink);
+}
+.group__title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--ll-ink);
+}
+.group__count {
+  font-size: var(--fs-sm);
+  color: var(--ll-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.group__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: var(--sp-2);
+}
+
+/* ---------- 足迹卡片 ---------- */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--ll-surface);
+  box-shadow: inset 0 0 0 1px var(--ll-line);
+  transition: background-color var(--d-tap) var(--ease-out);
+}
+.item--hover {
+  background: var(--ll-surface-2);
+}
+.item__thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  background: var(--ll-surface-2);
+}
+.item__thumb--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.item__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.item__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  color: var(--ll-ink-2);
+}
+.item__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.item__name {
+  display: block;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.2px;
+  color: var(--ll-ink);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.item__date {
+  flex-shrink: 0;
+  font-size: var(--fs-sm);
+  color: var(--ll-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.item__meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  color: var(--ll-ink-3);
+}
+.item__place {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 加载与骨架 ---------- */
+.load-more {
+  padding: var(--sp-6) 0 var(--sp-4);
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--ll-ink-3);
+}
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: var(--sp-6);
+}
+.sk {
+  height: 88px;
+  border-radius: var(--r-md);
+}
+
+/* ---------- 记录足迹 ---------- */
+.fab {
+  position: fixed;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+  bottom: calc(var(--sp-6) + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 50px;
+  padding: 0 22px 0 8px;
+  border-radius: var(--r-pill);
+  background: var(--ll-ink);
+  color: #fff;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.1px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  transition: opacity var(--d-tap) var(--ease-out), transform var(--d-btn) var(--ease-out);
+}
+.fab__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+.fab--hover {
+  opacity: 0.86;
+}

@@ -1,0 +1,47 @@
+{
+  "description": "点亮山海 —— 地图足迹与旅行记录小程序",
+  "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "dist/functions/cloudfunctions/",
+  "compileType": "miniprogram",
+  "libVersion": "3.4.0",
+  "appid": "wx7eb8b0982920f374",
+  "projectname": "lumaland",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "node_modules"
+      },
+      {
+        "type": "file",
+        "value": "tsconfig.json"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": true,
+    "coverView": true,
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "lazyloadPlaceholderEnable": false,
+    "useStaticServer": true,
+    "ignoreUploadUnusedFiles": true,
+    "compileHotReLoad": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  },
+  "isGameTourist": false
+}

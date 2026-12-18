@@ -1,0 +1,218 @@
+.ll-page.detail {
+  /* 承接 .ll-page 的浅蓝渐变底，改为无内边距的全幅排版 */
+  padding: 0;
+  padding-bottom: calc(var(--sp-6) + env(safe-area-inset-bottom));
+}
+
+/* ============ 主图 ============ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 74%;
+  background: var(--ll-surface-2);
+  overflow: hidden;
+}
+.hero__swiper,
+.hero__img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero__empty {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+.hero__loading {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.hero__tip {
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ============ 纸面 ============ */
+.sheet {
+  position: relative;
+  z-index: 2;
+  margin: -22px var(--sp-3) 0;
+  padding: var(--sp-5);
+  border-radius: var(--r-xl);
+  background: var(--ll-surface);
+  box-shadow: inset 0 0 0 1px var(--ll-line), 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.head__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  color: var(--ll-ink-2);
+}
+.badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.head__date {
+  font-size: var(--fs-sm);
+  color: var(--ll-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.head__name {
+  display: block;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  letter-spacing: -0.9px;
+  color: var(--ll-ink);
+}
+.head__place {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: var(--sp-3);
+  font-size: var(--fs-md);
+  color: var(--ll-ink-2);
+}
+.head__place-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.head__address {
+  display: block;
+  margin-top: var(--sp-1);
+  padding-left: 19px;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--ll-ink-3);
+}
+
+/* 评分 */
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--ll-surface-2);
+}
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.rating__text {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--ll-ink-2);
+}
+
+/* 记录 */
+.note {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--ll-line);
+}
+.note__text {
+  font-size: var(--fs-base);
+  line-height: 1.85;
+  color: var(--ll-ink);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* 标签 */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+}
+.tag {
+  height: 28px;
+  line-height: 28px;
+  padding: 0 11px;
+  border-radius: var(--r-pill);
+  background: var(--ll-surface-2);
+  color: var(--ll-ink-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+}
+
+/* 可见性 */
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--sp-5);
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  background: var(--ll-surface-2);
+}
+.foot__text {
+  font-size: var(--fs-sm);
+  color: var(--ll-ink-3);
+}
+
+/* ============ 操作 ============ */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin: var(--sp-6) var(--sp-4) 0;
+}
+.actions__primary {
+  border-radius: var(--r-pill);
+}
+.actions__row {
+  display: flex;
+  gap: var(--sp-2);
+}
+.actions__row ll-button {
+  flex: 1;
+  min-width: 0;
+}
+.actions__quiet {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--sp-1);
+}
+
+/* ============ 骨架屏 ============ */
+.skeleton {
+  padding: var(--sp-4);
+}
+.sk {
+  height: 16px;
+  margin-bottom: var(--sp-3);
+}
+.sk--hero {
+  height: 260px;
+  border-radius: var(--r-xl);
+  margin-bottom: var(--sp-6);
+}

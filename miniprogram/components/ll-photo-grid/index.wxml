@@ -1,0 +1,18 @@
+<view class="ll-grid">
+  <view wx:for="{{photos}}" wx:key="key" class="ll-grid__cell">
+    <image class="ll-grid__img" src="{{item.url}}" mode="aspectFill" data-index="{{index}}" bindtap="onPhotoTap" lazy-load="{{!editable}}" />
+    <!-- 上传状态 -->
+    <view wx:if="{{item.status === 'uploading'}}" class="ll-grid__veil">
+      <text class="ll-grid__num">{{item.progress}}%</text>
+      <view class="ll-grid__track"><view class="ll-grid__bar" style="width: {{item.progress}}%;"></view></view>
+    </view>
+    <view wx:elif="{{item.status === 'error'}}" class="ll-grid__veil ll-grid__veil--error">
+      <ll-icon name="warning" size="18" color="#fff" />
+      <text class="ll-grid__tip">上传失败</text>
+    </view>
+  </view>
+  <view wx:if="{{editable && photos.length < max}}" class="ll-grid__cell ll-grid__add" hover-class="ll-grid__add--hover" bindtap="onAdd">
+    <ll-icon name="camera" size="24" color="#86868b" />
+    <text class="ll-grid__add-text">{{photos.length}}/{{max}}</text>
+  </view>
+</view>

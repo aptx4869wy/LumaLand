@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/map/index",
+    "pages/footprints/index",
+    "pages/me/index",
+    "pages/footprint/edit",
+    "pages/footprint/detail",
+    "pages/location/picker",
+    "pages/region/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FBFBFD",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "点亮山海",
+    "backgroundColor": "#F5F5F7",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#86868B",
+    "selectedColor": "#0071E3",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/map/index", "text": "地图", "iconPath": "assets/tab-map.png", "selectedIconPath": "assets/tab-map-on.png" },
+      { "pagePath": "pages/footprints/index", "text": "足迹", "iconPath": "assets/tab-route.png", "selectedIconPath": "assets/tab-route-on.png" },
+      { "pagePath": "pages/me/index", "text": "我的", "iconPath": "assets/tab-me.png", "selectedIconPath": "assets/tab-me-on.png" }
+    ]
+  },
+  "subpackages": [],
+  "usingComponents": {
+    "ll-icon": "/components/ll-icon/index",
+    "ll-button": "/components/ll-button/index",
+    "ll-sheet": "/components/ll-sheet/index",
+    "ll-empty": "/components/ll-empty/index",
+    "ll-photo-grid": "/components/ll-photo-grid/index",
+    "ll-map": "/components/ll-map/index"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于在地图上标出你当前所在的位置"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation", "chooseLocation"],
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

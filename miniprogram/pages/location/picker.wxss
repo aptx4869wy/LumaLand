@@ -1,0 +1,200 @@
+/* 搜索：iOS 风格搜索框 */
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 44px;
+  padding: 0 12px 0 6px;
+  border-radius: var(--r-md);
+  background: var(--ll-surface);
+  box-shadow: inset 0 0 0 1px var(--ll-line-strong);
+}
+.search__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.search__input {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-base);
+  color: var(--ll-ink);
+}
+.search__placeholder {
+  color: var(--ll-ink-3);
+  font-size: var(--fs-base);
+}
+.search__state {
+  display: flex;
+  align-items: center;
+  animation: picker-pulse 1.4s var(--ease-in-out) infinite;
+}
+@keyframes picker-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.picker__tip {
+  display: block;
+  margin: 10px 0 0 4px;
+  font-size: var(--fs-sm);
+  color: var(--ll-ink-3);
+}
+
+/* 搜索结果：分组列表 */
+.results {
+  margin-top: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--ll-surface);
+  box-shadow: inset 0 0 0 1px var(--ll-line);
+}
+.result {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 12px;
+  background: var(--ll-surface);
+  transition: background-color var(--d-tap) var(--ease-out);
+}
+.result + .result {
+  box-shadow: inset 0 1px 0 var(--ll-line);
+}
+.result--hover {
+  background: var(--ll-surface-2);
+}
+.result__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ll-surface-2);
+}
+.result__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.result__name {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  color: var(--ll-ink);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.result__address {
+  font-size: var(--fs-sm);
+  color: var(--ll-ink-3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.picker__note {
+  display: block;
+  margin: 10px 0 0 4px;
+  font-size: var(--fs-xs);
+  color: var(--ll-ink-3);
+}
+.picker__message {
+  display: block;
+  margin-top: var(--sp-6);
+  padding: var(--sp-4);
+  text-align: center;
+  font-size: var(--fs-md);
+  color: var(--ll-ink-3);
+}
+
+/* 服务未配置提示 */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+  padding: 12px 13px;
+  border-radius: var(--r-md);
+  background: var(--ll-surface);
+  box-shadow: inset 0 0 0 1px var(--ll-line);
+}
+.notice__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--ll-surface-2);
+}
+.notice__text {
+  flex: 1;
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  color: var(--ll-ink-2);
+}
+
+/* 地图选点：主行动 */
+.map-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+  padding: var(--sp-4);
+  border-radius: var(--r-lg);
+  background: var(--ll-ink);
+  transition: opacity var(--d-tap) var(--ease-out);
+}
+.map-pick--hover {
+  opacity: 0.88;
+}
+.map-pick__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.14);
+}
+.map-pick__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.map-pick__title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.2px;
+  color: #ffffff;
+}
+.map-pick__desc {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search__state {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,15 @@
+<view class="ll-map" style="background-color: {{background}};">
+  <canvas
+    type="2d"
+    id="ll-map"
+    class="ll-map__canvas"
+    disable-scroll="{{interactive}}"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd"
+  ></canvas>
+  <view wx:if="{{failed}}" class="ll-map__failed">
+    <text>地图画布初始化失败，请重新进入页面</text>
+  </view>
+</view>

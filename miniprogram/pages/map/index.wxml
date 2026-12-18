@@ -1,0 +1,318 @@
+<view class="page">
+  <view class="stage">
+    <ll-map
+      id="map"
+      class="stage__map"
+      style="width: 100%; height: 100%;"
+      bind:regiontap="onRegionTap"
+      bind:markertap="onMarkerTap"
+      bind:camerachange="onCameraChange"
+      bind:maptap="onMapTap"
+      bind:ready="onMapReady"
+      bind:fail="onMapFail"
+    />
+  </view>
+
+  <!-- 画布就绪前的地图底：即使渲染失败也不是一块空白 -->
+  <view wx:if="{{!mapReady && !mapFailed}}" class="map-veil">
+    <view class="map-veil__dot"></view>
+    <text class="map-veil__text">正在铺开你的山海…</text>
+  </view>
+
+  <!-- 顶部：品牌与探索进度 -->
+  <view class="top" style="padding-top: {{statusBarHeight}}px;">
+    <view class="top__nav" style="height: {{navBarHeight}}px;">
+      <image class="brand__mark" src="/assets/logo-mark.png" mode="aspectFit" />
+      <text class="brand__name">点亮山海</text>
+      <text class="brand__slogan">走过山海，点亮世界</text>
+    </view>
+
+    <view class="stats">
+      <!-- 加载中 -->
+      <view wx:if="{{loading && !stats.footprintCount}}" class="stats__skeleton">
+        <view class="ll-skeleton stats__sk stats__sk--num"></view>
+        <view class="ll-skeleton stats__sk stats__sk--text"></view>
+      </view>
+
+      <!-- 服务不可用 -->
+      <view wx:elif="{{error}}" class="stats__error" hover-class="ll-hover-active" bindtap="onHelp">
+        <view class="stats__error-icon"><ll-icon name="cloud-off" size="15" color="#ff9500" /></view>
+        <text class="stats__error-text">{{notConfigured ? '数据服务尚未接通' : error}}</text>
+        <text wx:if="{{!notConfigured}}" class="stats__retry" catchtap="onRetry">重试</text>
+      </view>
+
+      <!-- 探索数据 -->
+      <block wx:else>
+        <view class="stats__row">
+          <view class="stats__figure">
+            <text class="stats__num">{{stats.provinceCount}}</text>
+            <text class="stats__of">/34</text>
+          </view>
+          <view class="stats__texts">
+            <text class="stats__label">省份已点亮</text>
+            <text class="stats__sub">{{stats.cityCount}} 座城市 · {{stats.footprintCount}} 个足迹</text>
+          </view>
+        </view>
+        <view class="stats__track">
+          <view class="stats__bar" style="width: {{stats.provinceCount / 34 * 100}}%;"></view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 新点亮省份的提示 -->
+    <view wx:if="{{litBanner}}" class="lit-banner">
+      <view class="lit-banner__dot"></view>
+      <text class="lit-banner__text">{{litBanner}}</text>
+    </view>
+  </view>
+
+  <!-- 右侧悬浮控制 -->
+  <view class="controls" style="top: {{statusBarHeight + navBarHeight + 128}}px;">
+    <view wx:if="{{timeMachine || stats.footprintCount}}" class="ctl ctl--new {{timeMachine ? 'ctl--active' : ''}}" hover-class="ctl--hover" hover-stay-time="60" bindtap="onTimeMachine">
+      <ll-icon name="clock" size="19" color="{{timeMachine ? '#ffffff' : '#1d1d1f'}}" />
+    </view>
+    <view class="ctl {{locating ? 'ctl--busy' : ''}}" hover-class="ctl--hover" hover-stay-time="60" bindtap="onLocate">
+      <ll-icon name="locate" size="19" color="#1d1d1f" />
+    </view>
+    <view class="ctl {{canZoomIn ? '' : 'ctl--off'}}" hover-class="ctl--hover" hover-stay-time="60" bindtap="onZoomIn">
+      <ll-icon name="zoom-in" size="19" color="#1d1d1f" />
+    </view>
+    <view class="ctl {{canZoomOut ? '' : 'ctl--off'}}" hover-class="ctl--hover" hover-stay-time="60" bindtap="onZoomOut">
+      <ll-icon name="zoom-out" size="19" color="#1d1d1f" />
+    </view>
+    <view wx:if="{{zoomed}}" class="ctl ctl--new" hover-class="ctl--hover" hover-stay-time="60" bindtap="onResetView">
+      <ll-icon name="map" size="19" color="#1d1d1f" />
+    </view>
+  </view>
+
+  <!-- 光点信息卡：点击查看过往记录 -->
+  <view
+    wx:if="{{callout}}"
+    class="callout {{callout.below ? 'callout--below' : ''}} ll-rise"
+    style="left: {{callout.x}}px; top: {{callout.y}}px;"
+    hover-class="callout--hover"
+    catchtap="onCalloutTap"
+  >
+    <view class="callout__arrow" style="left: {{callout.arrow}}px;"></view>
+    <view class="callout__dot" style="background: {{callout.color}};"></view>
+    <view class="callout__body">
+      <text class="callout__name">{{callout.name}}</text>
+      <text class="callout__date">{{callout.date}}</text>
+    </view>
+    <ll-icon name="chevron-right" size="15" color="#c7c7cc" />
+  </view>
+
+  <!-- 时光机：按时间回看地图点亮历程 -->
+  <view wx:if="{{timeMachine && sheet !== 'open'}}" class="time-panel ll-rise" style="bottom: {{peekHeight + safeBottom + 16}}px;">
+    <view class="time-panel__head">
+      <view class="time-panel__title">
+        <ll-icon name="clock" size="15" color="#1d1d1f" />
+        <text>时光机</text>
+      </view>
+      <text class="time-panel__date">{{timeDateText}}</text>
+      <view class="time-panel__actions">
+        <view class="time-panel__btn" hover-class="ll-hover-active" hover-stay-time="60" bindtap="onTimePlay">
+          <ll-icon wx:if="{{playing}}" name="pause" size="13" color="#1d1d1f" />
+          <ll-icon wx:else name="play" size="13" color="#1d1d1f" />
+        </view>
+        <view class="time-panel__btn" hover-class="ll-hover-active" hover-stay-time="60" bindtap="onTimeMachine">
+          <ll-icon name="close" size="14" color="#86868b" />
+        </view>
+      </view>
+    </view>
+    <slider
+      class="time-panel__slider"
+      min="0"
+      max="{{timeTotal}}"
+      value="{{timeValue}}"
+      step="1"
+      activeColor="#0071e3"
+      backgroundColor="#e5e5ea"
+      block-color="#ffffff"
+      block-size="24"
+      bindchanging="onTimeChanging"
+      bindchange="onTimeChange"
+    />
+    <view class="time-panel__foot">
+      <text class="time-panel__edge">{{timeFirst}}</text>
+      <text class="time-panel__today" hover-class="ll-hover-active" hover-stay-time="60" bindtap="onTimeToday">回到今天</text>
+    </view>
+  </view>
+
+  <!-- 记录足迹：抽屉展开时让位给列表 -->
+  <view class="fab {{sheet === 'open' || timeMachine ? 'fab--hidden' : ''}}" style="bottom: {{peekHeight + safeBottom + 20}}px;" hover-class="fab--hover" hover-stay-time="60" bindtap="onAdd">
+    <view class="fab__icon"><ll-icon name="plus" size="16" color="#ffffff" /></view>
+    <text>记录足迹</text>
+  </view>
+
+  <!-- 底部抽屉 -->
+  <ll-sheet state="{{sheet}}" title="{{selected ? selected.name : '我的探索'}}" peek-height="{{peekHeight}}" bind:change="onSheetChange">
+    <view slot="action" wx:if="{{selected}}" class="sheet-close" hover-class="ll-hover-active" bindtap="onClearSelect">
+      <ll-icon name="close" size="17" color="#86868b" />
+    </view>
+
+    <!-- 摘要栏 -->
+    <view class="peek">
+      <block wx:if="{{selected}}">
+        <view class="peek__stats">
+          <view class="peek__stat"><text class="peek__num">{{selected.count}}</text><text class="peek__label">足迹</text></view>
+          <view class="peek__divider"></view>
+          <view class="peek__stat"><text class="peek__num">{{selected.cityCount}}</text><text class="peek__label">城市</text></view>
+          <block wx:if="{{selected.firstAtText}}">
+            <view class="peek__divider"></view>
+            <view class="peek__stat"><text class="peek__from">{{selected.firstAtText}}</text><text class="peek__label">首次到访</text></view>
+          </block>
+        </view>
+        <view class="peek__go" hover-class="ll-hover-active" catchtap="onOpenRegion">
+          <text>省份地图</text>
+          <ll-icon name="chevron-right" size="15" color="#0071e3" />
+        </view>
+      </block>
+      <block wx:else>
+        <text class="peek__hint">{{(timeMachine || stats.footprintCount) ? '轻点地图上的省份，查看你的探索记录' : '从一次旅行开始，点亮你的第一片山海'}}</text>
+        <view wx:if="{{recent.length}}" class="peek__go" hover-class="ll-hover-active" catchtap="onOpenList">
+          <text>全部足迹</text>
+          <ll-icon name="chevron-right" size="15" color="#0071e3" />
+        </view>
+      </block>
+    </view>
+
+    <!-- 展开内容：选中省份 -->
+    <block wx:if="{{sheet === 'open' && selected}}">
+      <view wx:if="{{selected.count === 0 && !listLoading}}" class="detail-empty">
+        <ll-empty compact title="还没有在{{selected.name}}留下足迹" desc="记录去过的地点，这里就会被点亮" action="记录足迹" bind:action="onAdd" />
+      </view>
+      <block wx:else>
+        <view wx:if="{{listLoading && !provinceList.length}}" class="detail-skeleton">
+          <view class="ll-skeleton detail-sk" wx:for="{{[1, 2, 3]}}" wx:key="*this"></view>
+        </view>
+        <view wx:else class="cards">
+          <view
+            class="card ll-rise"
+            wx:for="{{provinceList}}"
+            wx:key="_id"
+            style="animation-delay: {{index * 45}}ms;"
+            hover-class="card--hover"
+            data-id="{{item._id}}"
+            bindtap="onOpenFootprint"
+          >
+            <image wx:if="{{item.thumb}}" class="card__thumb" src="{{item.thumb}}" mode="aspectFill" lazy-load />
+            <view wx:else class="card__thumb card__thumb--empty" style="background-color: {{item.color}};">
+              <ll-icon name="{{item.category}}" size="22" color="#ffffff" />
+            </view>
+            <view class="card__body">
+              <text class="card__name">{{item.name}}</text>
+              <text class="card__meta">{{item.visitedAt}} · {{item.place}}</text>
+            </view>
+            <ll-icon name="{{item.isPublic ? 'globe' : 'lock'}}" size="14" color="#c7c7cc" />
+          </view>
+          <view wx:if="{{selected.count > provinceList.length}}" class="cards__more" hover-class="ll-hover-active" bindtap="onOpenList">
+            查看全部 {{selected.count}} 个足迹
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <!-- 展开内容：未选中省份 -->
+    <block wx:if="{{sheet === 'open' && !selected}}">
+      <view class="overview">
+        <view class="overview__item">
+          <text class="overview__num">{{stats.provinceCount}}</text>
+          <text class="overview__label">省份</text>
+        </view>
+        <view class="overview__item">
+          <text class="overview__num">{{stats.cityCount}}</text>
+          <text class="overview__label">城市</text>
+        </view>
+        <view class="overview__item">
+          <text class="overview__num">{{stats.photoCount}}</text>
+          <text class="overview__label">照片</text>
+        </view>
+        <view class="overview__item" wx:if="{{stats.firstVisitedAt}}">
+          <text class="overview__num overview__num--text">{{stats.firstVisitedAt}}</text>
+          <text class="overview__label">第一次出发</text>
+        </view>
+      </view>
+
+      <view wx:if="{{litProvinces.length}}" class="section">
+        <view class="section__head">
+          <text class="section__title">点亮的省份</text>
+          <text class="section__count">{{litProvinces.length}} / 34</text>
+        </view>
+        <scroll-view class="lit-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+          <view class="lit-list">
+            <view
+              class="lit"
+              wx:for="{{litProvinces}}"
+              wx:key="code"
+              hover-class="ll-hover-active"
+              data-code="{{item.code}}"
+              bindtap="onPickProvince"
+            >
+              <text class="lit__name">{{item.name}}</text>
+              <text class="lit__num">{{item.count}}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <view wx:if="{{nextStops.length}}" class="section">
+        <view class="section__head">
+          <text class="section__title">下一站 · 推荐</text>
+          <text class="section__count">离你去过的地方最近</text>
+        </view>
+        <view class="stops">
+          <view
+            class="stop"
+            wx:for="{{nextStops}}"
+            wx:key="code"
+            hover-class="stop--hover"
+            data-code="{{item.code}}"
+            data-name="{{item.name}}"
+            bindtap="onOpenStop"
+          >
+            <text class="stop__rank">{{index + 1}}</text>
+            <view class="stop__body">
+              <text class="stop__name">{{item.short}}</text>
+              <text class="stop__reason">{{item.area}} · {{item.reason}}</text>
+            </view>
+            <ll-icon name="chevron-right" size="14" color="#c7c7cc" />
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{stats.topCities.length}}" class="section">
+        <text class="section__title">常去的城市</text>
+        <view class="chips">
+          <view class="chip" wx:for="{{stats.topCities}}" wx:key="code">
+            <text>{{item.name}}</text>
+            <text class="chip__num">{{item.count}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{recent.length}}" class="section">
+        <view class="section__head">
+          <text class="section__title">最近的足迹</text>
+          <text class="section__more" bindtap="onOpenList">全部</text>
+        </view>
+        <view class="cards">
+          <view class="card ll-rise" wx:for="{{recent}}" wx:key="_id" style="animation-delay: {{index * 45}}ms;" hover-class="card--hover" data-id="{{item._id}}" bindtap="onOpenFootprint">
+            <image wx:if="{{item.thumb}}" class="card__thumb" src="{{item.thumb}}" mode="aspectFill" lazy-load />
+            <view wx:else class="card__thumb card__thumb--empty" style="background-color: {{item.color}};">
+              <ll-icon name="{{item.category}}" size="22" color="#ffffff" />
+            </view>
+            <view class="card__body">
+              <text class="card__name">{{item.name}}</text>
+              <text class="card__meta">{{item.visitedAt}} · {{item.place}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{!stats.footprintCount && !loading}}" class="overview-empty">
+        <ll-empty compact title="你的地图还没有被点亮" desc="每到一个地方，就留下一个光点" action="记录第一个足迹" bind:action="onAdd" />
+      </view>
+    </block>
+  </ll-sheet>
+</view>

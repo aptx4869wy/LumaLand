@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.geo-cache/
+miniprogram/shared/
+project.private.config.json
+tools/.preview/
+*.log
+.DS_Store
+Thumbs.db

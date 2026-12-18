@@ -1,0 +1,147 @@
+<view class="ll-page list">
+  <!-- 页头 -->
+  <view class="head ll-enter">
+    <text class="head__eyebrow ll-eyebrow">Travel Log</text>
+    <text class="head__title">足迹</text>
+    <text class="head__sub">走过的地方，都在这里留下光点</text>
+  </view>
+
+  <!-- 搜索 -->
+  <view class="search">
+    <ll-icon name="search" size="16" color="#86868b" />
+    <input
+      class="search__input"
+      placeholder="搜索地点、城市或标签"
+      placeholder-class="search__placeholder"
+      value="{{keyword}}"
+      confirm-type="search"
+      bindinput="onKeyword"
+      bindconfirm="onSearch"
+    />
+    <view wx:if="{{keyword}}" class="search__clear" hover-class="ll-hover-active" bindtap="onClearKeyword">
+      <ll-icon name="close" size="12" color="#86868b" />
+    </view>
+  </view>
+
+  <!-- 筛选 -->
+  <view class="filters">
+    <scroll-view class="chips-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="chips">
+        <view class="ll-chip {{year === 0 ? 'll-chip--on' : ''}}" hover-class="chip--hover" data-year="{{0}}" bindtap="onYear">全部年份</view>
+        <view
+          class="ll-chip {{year === item ? 'll-chip--on' : ''}}"
+          hover-class="chip--hover"
+          wx:for="{{yearOptions}}"
+          wx:key="*this"
+          data-year="{{item}}"
+          bindtap="onYear"
+        >
+          {{item}} 年
+        </view>
+      </view>
+    </scroll-view>
+    <scroll-view class="chips-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="chips">
+        <view
+          class="ll-chip {{category === item.key ? 'll-chip--on' : ''}}"
+          hover-class="chip--hover"
+          wx:for="{{categories}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="onCategory"
+        >
+          <ll-icon name="{{item.icon}}" size="15" color="{{category === item.key ? '#ffffff' : '#86868b'}}" />
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </scroll-view>
+    <picker class="province" range="{{provinceOptions}}" range-key="name" value="{{provinceIndex}}" bindchange="onProvinceChange">
+      <view class="ll-chip {{provinceCode ? 'll-chip--on' : ''}}" hover-class="chip--hover">
+        <ll-icon name="map" size="15" color="{{provinceCode ? '#ffffff' : '#86868b'}}" />
+        <text>{{provinceOptions[provinceIndex].name}}</text>
+        <ll-icon name="chevron-down" size="14" color="{{provinceCode ? '#ffffff' : '#86868b'}}" />
+      </view>
+    </picker>
+  </view>
+
+  <!-- 状态 -->
+  <view wx:if="{{loading}}" class="skeleton">
+    <view class="ll-skeleton sk" wx:for="{{[1, 2, 3, 4]}}" wx:key="*this"></view>
+  </view>
+
+  <ll-empty
+    wx:elif="{{error}}"
+    preset="cloud"
+    title="{{notConfigured ? '数据服务尚未接通' : '足迹加载失败'}}"
+    desc="{{notConfigured ? '云开发环境配置完成后，足迹会显示在这里' : error}}"
+    action="重试"
+    bind:action="onRetry"
+  />
+
+  <block wx:elif="{{groups.length}}">
+    <view class="result-bar">
+      <view class="result-bar__left">
+        <text class="result-bar__label">{{filtered ? '筛选结果' : '全部足迹'}}</text>
+        <text class="result-bar__count">{{total}}</text>
+        <text class="result-bar__unit">个</text>
+      </view>
+      <view wx:if="{{filtered}}" class="result-bar__clear" hover-class="ll-hover-active" bindtap="onClearFilters">
+        <ll-icon name="close" size="11" color="#0071e3" />
+        <text>清除筛选</text>
+      </view>
+    </view>
+
+    <view class="group" wx:for="{{groups}}" wx:for-item="group" wx:key="key">
+      <view class="group__head">
+        <view class="group__dot"></view>
+        <text class="group__title">{{group.title}}</text>
+        <text class="group__count">{{group.items.length}} 个足迹</text>
+      </view>
+      <view class="group__body">
+        <view class="item-wrap ll-rise" wx:for="{{group.items}}" wx:key="_id" style="animation-delay: {{index * 40}}ms;">
+          <view class="item" hover-class="item--hover" data-id="{{item._id}}" bindtap="onOpen">
+            <image wx:if="{{item.thumb}}" class="item__thumb" src="{{item.thumb}}" mode="aspectFill" lazy-load />
+            <view wx:else class="item__thumb item__thumb--empty" style="background-color: {{item.color}};">
+              <ll-icon name="{{item.category}}" size="24" color="#ffffff" />
+            </view>
+            <view class="item__body">
+              <view class="item__top">
+                <view class="item__tag">
+                  <view class="item__dot" style="background-color: {{item.color}};"></view>
+                  <text>{{item.categoryName}}</text>
+                </view>
+                <text class="item__date">{{item.visitedAt}}</text>
+              </view>
+              <text class="item__name">{{item.name}}</text>
+              <view class="item__meta">
+                <ll-icon name="pin" size="12" color="#c7c7cc" />
+                <text class="item__place">{{item.place}}</text>
+                <ll-icon name="{{item.isPublic ? 'globe' : 'lock'}}" size="12" color="#c7c7cc" />
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="load-more">
+      <text wx:if="{{loadingMore}}">正在加载…</text>
+      <text wx:elif="{{!hasMore}}">— 已经到底了 —</text>
+    </view>
+  </block>
+
+  <ll-empty
+    wx:else
+    preset="{{filtered ? 'search' : 'compass'}}"
+    title="{{filtered ? '没有符合条件的足迹' : '还没有足迹'}}"
+    desc="{{filtered ? '换一个筛选条件，或清除筛选看看' : '每到一个地方，就留下一个光点'}}"
+    action="{{filtered ? '清除筛选' : '记录第一个足迹'}}"
+    bind:action="onEmptyAction"
+  />
+
+  <!-- 记录足迹 -->
+  <view class="fab" hover-class="fab--hover" hover-stay-time="60" bindtap="onAdd">
+    <view class="fab__icon"><ll-icon name="plus" size="16" color="#ffffff" /></view>
+    <text>记录足迹</text>
+  </view>
+</view>

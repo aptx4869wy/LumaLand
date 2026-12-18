@@ -1,0 +1,328 @@
+/**
+ * 点亮山海 —— 设计系统
+ * 颜色、字号、间距、圆角、阴影、动效曲线全部集中在这里，页面与组件只引用令牌。
+ */
+
+page {
+  /* ---------- 色彩：苹果式黑白灰 + 单一蓝色强调 ---------- */
+  --ll-blue: #0071e3;
+  --ll-blue-deep: #0066cc;
+  --ll-blue-ink: #1d1d1f;
+  --ll-blue-soft: #f5f5f7;
+  --ll-blue-mist: #e8e8ed;
+  --ll-teal: #30b0c7;
+  --ll-teal-soft: #eef8fa;
+  --ll-orange: #ff9500;
+  --ll-orange-soft: #fff6e8;
+  --ll-gold: #ffcc00;
+  --ll-gold-soft: #fff9e6;
+  --ll-green: #34c759;
+  --ll-green-soft: #eefaf1;
+
+  /* 中性色：苹果官网同一套灰阶 */
+  --ll-bg: #f5f5f7;
+  --ll-bg-warm: #f5f5f7;
+  --ll-surface: #ffffff;
+  --ll-surface-2: #f5f5f7;
+  --ll-ink: #1d1d1f;
+  --ll-ink-2: #6e6e73;
+  --ll-ink-3: #86868b;
+  --ll-ink-4: #aeaeb2;
+  --ll-line: rgba(0, 0, 0, 0.08);
+  --ll-line-strong: #d2d2d7;
+  --ll-danger: #ff3b30;
+
+  /* 兼容旧令牌名，逐步替换 */
+  --ll-sea: var(--ll-blue-deep);
+  --ll-sea-deep: var(--ll-blue-ink);
+  --ll-sea-soft: var(--ll-blue-soft);
+  --ll-glow: var(--ll-gold);
+  --ll-glow-soft: var(--ll-gold-soft);
+  --ll-pine: var(--ll-green);
+  --ll-mist: var(--ll-blue-mist);
+  --ll-paper: var(--ll-bg);
+
+  /* ---------- 字号与字重 ---------- */
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 34px;
+  --fs-display: 44px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  /* ---------- 间距 ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* ---------- 圆角：苹果官网的克制圆角 ---------- */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-pill: 980px;
+
+  /* ---------- 阴影：只保留极轻的一层，层级交给留白与线条 ---------- */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-3: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --shadow-blue: 0 6px 16px rgba(0, 113, 227, 0.2);
+  --shadow-gold: 0 6px 16px rgba(0, 0, 0, 0.08);
+
+  /* ---------- 动效 ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --d-tap: 110ms;
+  --d-btn: 160ms;
+  --d-card: 280ms;
+  --d-page: 300ms;
+  --d-sheet: 340ms;
+  --d-lit: 560ms;
+
+  background-color: var(--ll-bg);
+  color: var(--ll-ink);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+input,
+textarea,
+button,
+image {
+  box-sizing: border-box;
+}
+
+button::after {
+  border: none;
+}
+
+/* ============ 排版 ============ */
+.ll-display {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-semibold);
+  line-height: 1.04;
+  letter-spacing: -1.6px;
+  font-variant-numeric: tabular-nums;
+}
+.ll-t-title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+.ll-t-head {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  line-height: 1.35;
+}
+.ll-t-body {
+  font-size: var(--fs-base);
+  color: var(--ll-ink);
+}
+.ll-t-sub {
+  font-size: var(--fs-md);
+  color: var(--ll-ink-2);
+}
+.ll-t-cap {
+  font-size: var(--fs-sm);
+  color: var(--ll-ink-3);
+}
+.ll-num {
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+}
+.ll-eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ll-ink-3);
+}
+
+/* ============ 布局 ============ */
+.ll-row {
+  display: flex;
+  align-items: center;
+}
+.ll-grow {
+  flex: 1;
+  min-width: 0;
+}
+.ll-ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ll-page {
+  min-height: 100vh;
+  padding: var(--sp-5) var(--sp-4);
+  padding-bottom: calc(var(--sp-8) + env(safe-area-inset-bottom));
+  background: var(--ll-bg);
+}
+
+/* ============ 容器 ============ */
+.ll-card {
+  background: var(--ll-surface);
+  border-radius: var(--r-lg);
+  box-shadow: inset 0 0 0 1px var(--ll-line);
+}
+.ll-glass {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: var(--r-xl);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), inset 0 0 0 1px var(--ll-line);
+}
+.ll-divider {
+  height: 1px;
+  background: var(--ll-line);
+}
+
+/* 标签 */
+.ll-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: var(--r-pill);
+  background: var(--ll-surface);
+  color: var(--ll-ink);
+  font-size: var(--fs-md);
+  box-shadow: inset 0 0 0 1px var(--ll-line-strong);
+  transition: background-color var(--d-btn) var(--ease-out), color var(--d-btn) var(--ease-out),
+    transform var(--d-btn) var(--ease-out), box-shadow var(--d-btn) var(--ease-out);
+}
+.ll-chip--on {
+  background: var(--ll-ink);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px var(--ll-ink);
+}
+.ll-chip:active {
+  transform: scale(0.97);
+}
+
+/* ============ 动效 ============ */
+/* 页面/区块进入：淡入 + 上浮 */
+.ll-enter {
+  animation: ll-enter var(--d-page) var(--ease-out) both;
+}
+@keyframes ll-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+/* 列表逐项出现：配合 style="animation-delay:{{index * 40}}ms" */
+.ll-rise {
+  animation: ll-rise 380ms var(--ease-out) both;
+}
+@keyframes ll-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+/* 图片/内容柔和显现 */
+.ll-fade-in {
+  animation: ll-fade-in 420ms var(--ease-out) both;
+}
+@keyframes ll-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* 轻量脉冲：只用于光点与重要状态 */
+.ll-pulse {
+  animation: ll-pulse 2.4s var(--ease-in-out) infinite;
+}
+@keyframes ll-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* 统一按压反馈 */
+.ll-press {
+  transition: opacity var(--d-tap) var(--ease-out), transform var(--d-tap) var(--ease-out);
+}
+.ll-hover-active {
+  opacity: 0.72;
+}
+.ll-press-down {
+  opacity: 0.9;
+  transform: scale(0.975);
+}
+
+/* ============ 骨架屏（只用 transform，避免逐帧重绘背景） ============ */
+.ll-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #ececee;
+  border-radius: var(--r-sm);
+}
+.ll-skeleton::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  transform: translate3d(-120%, 0, 0);
+  animation: ll-shimmer 1.4s var(--ease-in-out) infinite;
+}
+@keyframes ll-shimmer {
+  100% {
+    transform: translate3d(220%, 0, 0);
+  }
+}
+
+/* 兼容旧类名 */
+.ll-hover {
+  transition: opacity var(--d-tap) var(--ease-out), transform var(--d-tap) var(--ease-out);
+}
+
+/* 尊重系统的“减少动态效果” */
+@media (prefers-reduced-motion: reduce) {
+  .ll-enter,
+  .ll-rise,
+  .ll-fade-in,
+  .ll-pulse,
+  .ll-skeleton {
+    animation: none !important;
+  }
+}

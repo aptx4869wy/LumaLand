@@ -1,0 +1,23 @@
+{
+  "name": "lumaland",
+  "version": "0.1.0",
+  "private": true,
+  "description": "点亮山海 —— 地图足迹与旅行记录微信小程序",
+  "scripts": {
+    "sync": "node tools/sync-shared.mjs",
+    "typecheck": "npm run sync && tsc -p miniprogram/tsconfig.json --noEmit && tsc -p tsconfig.functions.json --noEmit",
+    "build:geo": "node tools/build-geo.mjs",
+    "build:functions": "node tools/sync-shared.mjs && tsc -p tsconfig.functions.json && node tools/stage-functions.mjs",
+    "test": "npm run build:functions && node --test dist/functions/tests/",
+    "preview:map": "node tools/render-map-preview.mjs",
+    "assets": "node tools/build-assets.mjs",
+    "lint": "node tools/lint-miniprogram.mjs",
+    "check:all": "npm run typecheck && npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "miniprogram-api-typings": "^5.3.2",
+    "typescript": "^5.9.0",
+    "wx-server-sdk": "^2.6.3"
+  }
+}

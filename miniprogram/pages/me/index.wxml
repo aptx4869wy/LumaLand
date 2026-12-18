@@ -1,0 +1,171 @@
+<view class="ll-page me">
+  <!-- 加载失败 -->
+  <ll-empty
+    wx:if="{{error && !user}}"
+    preset="cloud"
+    title="{{notConfigured ? '数据服务尚未接通' : '加载失败'}}"
+    desc="{{notConfigured ? '云开发环境配置完成后，你的探索档案会显示在这里' : error}}"
+    action="重试"
+    bind:action="onRetry"
+  />
+
+  <block wx:else>
+    <!-- 旅行档案 -->
+    <view class="hero ll-enter">
+      <text class="hero__eyebrow ll-eyebrow">Travel Archive</text>
+
+      <view class="hero__top">
+        <button wx:if="{{editing}}" class="hero__avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image wx:if="{{avatar}}" class="hero__avatar" src="{{avatar}}" mode="aspectFill" />
+          <view wx:else class="hero__avatar hero__avatar--empty"><ll-icon name="me" size="28" color="#1d1d1f" /></view>
+        </button>
+        <view wx:else class="hero__avatar-wrap">
+          <image wx:if="{{avatar}}" class="hero__avatar" src="{{avatar}}" mode="aspectFill" />
+          <view wx:else class="hero__avatar hero__avatar--empty"><ll-icon name="me" size="28" color="#1d1d1f" /></view>
+        </view>
+
+        <view class="hero__body">
+          <block wx:if="{{editing}}">
+            <input
+              class="hero__input"
+              type="nickname"
+              value="{{nicknameInput}}"
+              maxlength="16"
+              placeholder="昵称"
+              placeholder-class="hero__placeholder"
+              bindinput="onNickname"
+            />
+            <textarea
+              class="hero__bio-input"
+              value="{{bioInput}}"
+              maxlength="60"
+              auto-height
+              placeholder="一句话介绍自己"
+              placeholder-class="hero__placeholder"
+              bindinput="onBio"
+            ></textarea>
+            <view class="hero__actions">
+              <ll-button type="text" size="sm" bind:press="onCancelEdit">取消</ll-button>
+              <ll-button type="primary" size="sm" loading="{{saving}}" bind:press="onSaveProfile">保存</ll-button>
+            </view>
+          </block>
+          <block wx:else>
+            <text class="hero__name">{{user ? user.nickname : '旅行者'}}</text>
+            <text class="hero__bio">{{user && user.bio ? user.bio : '走过山海，点亮世界'}}</text>
+            <view wx:if="{{user}}" class="hero__edit" hover-class="ll-hover-active" bindtap="onEditProfile">
+              <ll-icon name="edit" size="12" color="#1d1d1f" />
+              <text>编辑资料</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view wx:if="{{loading && !user}}" class="hero__stats hero__stats--skeleton">
+        <view wx:for="{{[1, 2, 3, 4]}}" wx:key="*this" class="hero__stat">
+          <view class="ll-skeleton hero__num-sk"></view>
+          <view class="ll-skeleton hero__label-sk"></view>
+        </view>
+      </view>
+      <view wx:else class="hero__stats">
+        <view class="hero__stat"><text class="hero__num">{{stats.provinceCount}}</text><text class="hero__label">省份</text></view>
+        <view class="hero__stat"><text class="hero__num">{{stats.cityCount}}</text><text class="hero__label">城市</text></view>
+        <view class="hero__stat"><text class="hero__num">{{stats.footprintCount}}</text><text class="hero__label">足迹</text></view>
+        <view class="hero__stat"><text class="hero__num">{{stats.photoCount}}</text><text class="hero__label">照片</text></view>
+      </view>
+    </view>
+
+    <!-- 错误提示（已有缓存资料时） -->
+    <view wx:if="{{error}}" class="notice">
+      <ll-icon name="cloud-off" size="15" color="#ff9500" />
+      <text class="notice__text">{{notConfigured ? '数据服务尚未接通，暂无法更新探索数据' : error}}</text>
+      <text class="notice__action" bindtap="onRetry">重试</text>
+    </view>
+
+    <!-- 我的中国地图 -->
+    <view class="archive ll-rise" style="animation-delay: 80ms;">
+      <view class="archive__head">
+        <view class="titles">
+          <text class="titles__eyebrow ll-eyebrow">My Map</text>
+          <text class="titles__title">我的中国地图</text>
+        </view>
+        <view class="archive__link" hover-class="ll-hover-active" bindtap="onOpenMap">
+          <text>查看大图</text>
+          <ll-icon name="chevron-right" size="13" color="#0071e3" />
+        </view>
+      </view>
+
+      <view class="mini" hover-class="mini--hover" bindtap="onOpenMap">
+        <view class="mini__frame">
+          <ll-map id="mini-map" class="mini__canvas" style="width: 100%; height: 100%;" interactive="{{false}}" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 探索进度 -->
+    <view class="section ll-rise" style="animation-delay: 140ms;">
+      <view class="section__head">
+        <view class="titles">
+          <text class="titles__eyebrow ll-eyebrow">Progress</text>
+          <text class="titles__title">探索进度</text>
+        </view>
+        <view class="section__figure">
+          <text class="section__figure-label">已点亮</text>
+          <text class="section__percent">{{percent}}%</text>
+        </view>
+      </view>
+      <view class="areas">
+        <view class="area" wx:for="{{areas}}" wx:key="name">
+          <view class="area__top">
+            <text class="area__name">{{item.name}}</text>
+            <text class="area__num">{{item.lit}}/{{item.total}}</text>
+          </view>
+          <view class="area__track">
+            <view class="area__bar" style="width: {{item.percent}}%;"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 旅行时间轴 -->
+    <view class="section">
+      <view class="section__head">
+        <view class="titles">
+          <text class="titles__eyebrow ll-eyebrow">Timeline</text>
+          <text class="titles__title">旅行时间轴</text>
+        </view>
+        <view wx:if="{{recent.length}}" class="section__link" hover-class="ll-hover-active" bindtap="onOpenFootprints">
+          <text>全部足迹</text>
+          <ll-icon name="chevron-right" size="13" color="#0071e3" />
+        </view>
+      </view>
+
+      <ll-empty
+        wx:if="{{!recent.length && !loading}}"
+        compact
+        title="还没有足迹"
+        desc="每到一个地方，就留下一个光点"
+        action="记录第一个足迹"
+        bind:action="onAdd"
+      />
+
+      <view wx:else class="timeline">
+        <view class="entry-wrap ll-rise" wx:for="{{recent}}" wx:key="_id" style="animation-delay: {{index * 40}}ms;">
+          <view class="entry" hover-class="entry--hover" data-id="{{item._id}}" bindtap="onOpen">
+            <view class="entry__media">
+              <image wx:if="{{item.thumb}}" class="entry__thumb" src="{{item.thumb}}" mode="aspectFill" lazy-load />
+              <view wx:else class="entry__thumb entry__thumb--empty" style="background-color: {{item.color}};">
+                <ll-icon name="{{item.category}}" size="22" color="#ffffff" />
+              </view>
+              <view class="entry__date">{{item.visitedAt}}</view>
+            </view>
+            <view class="entry__body">
+              <text class="entry__name">{{item.name}}</text>
+              <text class="entry__meta">{{item.place}}</text>
+            </view>
+            <ll-icon name="chevron-right" size="14" color="#c7c7cc" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

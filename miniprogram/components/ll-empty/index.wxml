@@ -1,0 +1,16 @@
+<view class="ll-empty {{compact ? 'll-empty--compact' : ''}}">
+  <!-- 品牌视觉：三道等高线环绕中心，寓意“在广阔世界里点亮一个坐标” -->
+  <view class="ll-empty__art">
+    <view class="ll-empty__ring ll-empty__ring--outer"></view>
+    <view class="ll-empty__ring ll-empty__ring--mid"></view>
+    <view class="ll-empty__ring ll-empty__ring--inner"></view>
+    <!-- 尚未开始探索：呼吸的光点；服务不可用与搜索无结果：对应的图标 -->
+    <view wx:if="{{preset === 'compass'}}" class="ll-empty__dot"></view>
+    <view wx:else class="ll-empty__icon">
+      <ll-icon name="{{preset === 'cloud' ? 'cloud-off' : 'search'}}" size="26" color="{{preset === 'cloud' ? '#ff9500' : '#1d1d1f'}}" />
+    </view>
+  </view>
+  <text wx:if="{{title}}" class="ll-empty__title">{{title}}</text>
+  <text wx:if="{{desc}}" class="ll-empty__desc">{{desc}}</text>
+  <ll-button wx:if="{{action}}" type="primary" size="sm" bind:press="onAction" class="ll-empty__action">{{action}}</ll-button>
+</view>

@@ -1,0 +1,24 @@
+<view class="ll-sheet">
+  <view
+    wx:if="{{state === 'open' || (state === 'peek' && maskInPeek)}}"
+    class="ll-sheet__mask"
+    bindtap="onMaskTap"
+    catchtouchmove="noop"
+  ></view>
+  <view
+    class="ll-sheet__panel {{animating ? 'll-sheet__panel--animating' : ''}}"
+    style="transform: translateY(calc({{shift}} + {{drag}}px));"
+  >
+    <view class="ll-sheet__grip" bindtouchstart="onDragStart" bindtouchmove="onDragMove" bindtouchend="onDragEnd" bindtouchcancel="onDragEnd" bindtap="onGripTap">
+      <view class="ll-sheet__bar"></view>
+    </view>
+    <view class="ll-sheet__head" wx:if="{{title}}">
+      <slot name="head"></slot>
+      <text class="ll-sheet__title">{{title}}</text>
+      <slot name="action"></slot>
+    </view>
+    <scroll-view class="ll-sheet__body" scroll-y enhanced show-scrollbar="{{false}}">
+      <slot></slot>
+    </scroll-view>
+  </view>
+</view>

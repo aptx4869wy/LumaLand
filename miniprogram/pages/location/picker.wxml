@@ -1,0 +1,65 @@
+<view class="ll-page picker">
+  <!-- 搜索：悬浮胶囊 -->
+  <view class="search">
+    <view class="search__badge">
+      <ll-icon name="search" size="16" color="#86868b" />
+    </view>
+    <input
+      class="search__input"
+      placeholder="搜索地点、景点、餐厅、酒店"
+      placeholder-class="search__placeholder"
+      value="{{keyword}}"
+      focus
+      confirm-type="search"
+      bindinput="onInput"
+      bindconfirm="onConfirm"
+    />
+    <view wx:if="{{searchState === 'searching'}}" class="search__state">
+      <ll-icon name="locate" size="16" color="#34c759" />
+    </view>
+  </view>
+
+  <text class="picker__tip">输入的名称会作为足迹的地点名称</text>
+
+  <!-- 搜索结果 -->
+  <block wx:if="{{results.length}}">
+    <view class="results">
+      <view
+        class="result ll-rise"
+        wx:for="{{results}}"
+        wx:key="index"
+        style="animation-delay: {{index * 40}}ms;"
+        hover-class="result--hover"
+        data-index="{{index}}"
+        bindtap="onPick"
+      >
+        <view class="result__icon"><ll-icon name="pin" size="16" color="#86868b" /></view>
+        <view class="result__body">
+          <text class="result__name">{{item.name}}</text>
+          <text class="result__address">{{item.address}}</text>
+        </view>
+        <ll-icon name="chevron-right" size="15" color="#c7c7cc" />
+      </view>
+    </view>
+    <text class="picker__note">搜索结果来自腾讯位置服务</text>
+  </block>
+
+  <!-- 搜索服务未配置 -->
+  <view wx:elif="{{searchState === 'unavailable'}}" class="notice">
+    <view class="notice__badge"><ll-icon name="info" size="15" color="#ff9500" /></view>
+    <text class="notice__text">地点搜索服务尚未配置，你仍然可以在地图上选点。</text>
+  </view>
+
+  <!-- 其他搜索状态 -->
+  <text wx:elif="{{message}}" class="picker__message">{{message}}</text>
+
+  <!-- 地图选点 -->
+  <view class="map-pick" hover-class="map-pick--hover" bindtap="onChooseOnMap">
+    <view class="map-pick__icon"><ll-icon name="map" size="22" color="#ffffff" /></view>
+    <view class="map-pick__body">
+      <text class="map-pick__title">{{working ? '正在打开地图…' : '在地图上选点'}}</text>
+      <text class="map-pick__desc">打开地图，精确选择位置，自动识别省份与城市</text>
+    </view>
+    <ll-icon name="chevron-right" size="16" color="#ffffff" />
+  </view>
+</view>

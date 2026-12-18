@@ -1,0 +1,106 @@
+<view class="ll-page detail">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="skeleton">
+    <view class="ll-skeleton sk sk--hero"></view>
+    <view class="ll-skeleton sk" style="width: 60%; height: 26px;"></view>
+    <view class="ll-skeleton sk" style="width: 40%;"></view>
+  </view>
+
+  <ll-empty
+    wx:elif="{{notFound}}"
+    title="没有找到这条足迹"
+    desc="它可能已被删除，或者尚未公开"
+    action="返回"
+    bind:action="onBack"
+  />
+
+  <ll-empty
+    wx:elif="{{error}}"
+    preset="cloud"
+    title="足迹加载失败"
+    desc="{{error}}"
+    action="重试"
+    bind:action="onRetry"
+  />
+
+  <block wx:elif="{{item}}">
+    <!-- 照片 -->
+    <view class="hero ll-fade-in">
+      <swiper wx:if="{{photos.length > 1}}" class="hero__swiper" indicator-dots indicator-color="rgba(255,255,255,0.45)" indicator-active-color="#ffffff" circular>
+        <swiper-item wx:for="{{photos}}" wx:key="key">
+          <image class="hero__img" src="{{item.url}}" mode="aspectFill" data-index="{{index}}" bindtap="onPreview" />
+        </swiper-item>
+      </swiper>
+      <image
+        wx:elif="{{photos.length === 1}}"
+        class="hero__img"
+        src="{{photos[0].url}}"
+        mode="aspectFill"
+        data-index="{{0}}"
+        bindtap="onPreview"
+      />
+      <view wx:else class="hero__empty" style="background-color: {{color}};">
+        <view wx:if="{{urlsLoading}}" class="ll-skeleton hero__loading"></view>
+        <block wx:else>
+          <ll-icon name="{{item.category}}" size="44" color="rgba(255,255,255,0.92)" />
+          <text class="hero__tip">没有照片</text>
+        </block>
+      </view>
+    </view>
+
+    <!-- 纸面：地点信息与记录 -->
+    <view class="sheet">
+      <view class="head">
+        <view class="head__meta">
+          <view class="badge">
+            <view class="badge__dot" style="background-color: {{color}};"></view>
+            <text>{{categoryName}}</text>
+          </view>
+          <text class="head__date">{{visitedText}}</text>
+        </view>
+        <text class="head__name">{{name}}</text>
+        <view class="head__place">
+          <ll-icon name="pin" size="14" color="#86868b" />
+          <text class="head__place-text">{{place}}</text>
+        </view>
+        <text wx:if="{{item.location.address}}" class="head__address">{{item.location.address}}</text>
+      </view>
+
+      <view wx:if="{{item.rating}}" class="rating">
+        <view class="stars">
+          <ll-icon wx:for="{{[1, 2, 3, 4, 5]}}" wx:for-item="star" wx:key="*this" name="{{item.rating >= star ? 'star-fill' : 'star'}}" size="16" color="#ff9500" />
+        </view>
+        <text class="rating__text">{{ratingText}}</text>
+      </view>
+
+      <view wx:if="{{item.description}}" class="note">
+        <text class="note__text">{{item.description}}</text>
+      </view>
+
+      <view wx:if="{{item.tags.length}}" class="tags">
+        <text class="tag" wx:for="{{item.tags}}" wx:key="*this">#{{item}}</text>
+      </view>
+
+      <view class="foot">
+        <ll-icon name="{{item.isPublic ? 'globe' : 'lock'}}" size="14" color="{{item.isPublic ? '#34c759' : '#86868b'}}" />
+        <text class="foot__text">{{item.isPublic ? '已公开 · 其他人可以浏览这条足迹' : '仅自己可见'}}</text>
+      </view>
+    </view>
+
+    <!-- 操作 -->
+    <view class="actions">
+      <view class="actions__primary">
+        <ll-button type="primary" size="lg" block icon="edit" bind:press="onEdit">编辑足迹</ll-button>
+      </view>
+      <view class="actions__row">
+        <ll-button type="secondary" size="md" icon="map" bind:press="onShowOnMap">在地图上查看</ll-button>
+        <ll-button type="secondary" size="md" icon="{{item.isPublic ? 'lock' : 'globe'}}" loading="{{busy}}" bind:press="onTogglePublic">
+          {{item.isPublic ? '取消公开' : '公开足迹'}}
+        </ll-button>
+      </view>
+      <view class="actions__quiet">
+        <ll-button type="danger" size="sm" icon="trash" bind:press="onDelete">删除这条足迹</ll-button>
+      </view>
+    </view>
+  </block>
+</view>

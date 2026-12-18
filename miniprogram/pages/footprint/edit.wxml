@@ -1,0 +1,205 @@
+<view class="ll-page edit">
+  <!-- 页头：像收藏品的第一页 -->
+  <view class="intro ll-enter">
+    <text class="intro__eyebrow">旅行收藏</text>
+    <text class="intro__title">{{editing ? '整理这段旅程' : '收藏一段旅程'}}</text>
+    <text class="intro__desc">{{editing ? '保存后，地图上的光点与足迹列表会一起更新' : '写下地点与心情，它会成为山海里的一枚光点'}}</text>
+  </view>
+
+  <!-- 地点 -->
+  <view class="chapter">
+    <view class="chapter__head">
+      <text class="chapter__title">地点</text>
+      <text class="chapter__note">必填</text>
+    </view>
+    <view class="place {{errors.location ? 'place--error' : ''}}" hover-class="ll-press-down" bindtap="onChoosePlace">
+      <view class="place__icon {{place ? 'place__icon--on' : ''}}">
+        <ll-icon name="{{place ? 'check' : 'plus'}}" size="17" color="{{place ? '#34c759' : '#0071e3'}}" />
+      </view>
+      <view class="place__body">
+        <block wx:if="{{place}}">
+          <text class="place__name">{{place.name}}</text>
+          <text wx:if="{{place.address}}" class="place__address">{{place.address}}</text>
+        </block>
+        <block wx:else>
+          <text class="place__name place__name--empty">搜索地点，或在地图上选点</text>
+          <text class="place__address">自动识别所属省份与城市</text>
+        </block>
+      </view>
+      <ll-icon name="chevron-right" size="16" color="#c7c7cc" />
+    </view>
+    <text wx:if="{{errors.location}}" class="chapter__error">{{errors.location}}</text>
+  </view>
+
+  <!-- 名称 -->
+  <view class="chapter">
+    <view class="chapter__head">
+      <text class="chapter__title">名称</text>
+      <text class="chapter__count">{{name.length}}/40</text>
+    </view>
+    <view class="bar {{errors.name ? 'bar--error' : ''}}">
+      <input
+        class="bar__input"
+        placeholder="给这个地方起个名字，例如：鼓浪屿的清晨"
+        placeholder-class="bar__placeholder"
+        value="{{name}}"
+        maxlength="40"
+        data-field="name"
+        bindinput="onField"
+      />
+    </view>
+    <text wx:if="{{errors.name}}" class="chapter__error">{{errors.name}}</text>
+  </view>
+
+  <!-- 分类 -->
+  <view class="chapter">
+    <view class="chapter__head">
+      <text class="chapter__title">分类</text>
+      <text class="chapter__note">选一个最像的</text>
+    </view>
+    <scroll-view class="cats" scroll-x>
+      <view class="cats__track">
+        <view
+          class="cat {{category === item.key ? 'cat--on' : ''}}"
+          hover-class="ll-press-down"
+          wx:for="{{categories}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="onCategory"
+        >
+          <ll-icon name="{{item.icon}}" size="16" color="{{category === item.key ? '#ffffff' : '#6e6e73'}}" />
+          <text class="cat__label">{{item.label}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 日期 -->
+  <view class="chapter">
+    <view class="chapter__head">
+      <text class="chapter__title">到访日期</text>
+      <text class="chapter__note">必填</text>
+    </view>
+    <picker mode="date" value="{{visitedAt}}" end="{{today}}" bindchange="onDate">
+      <view class="bar" hover-class="ll-press-down">
+        <view class="bar__icon bar__icon--gold">
+          <ll-icon name="calendar" size="17" color="#1d1d1f" />
+        </view>
+        <text class="bar__text">{{visitedAt}}</text>
+        <ll-icon name="chevron-down" size="16" color="#c7c7cc" />
+      </view>
+    </picker>
+  </view>
+
+  <!-- 照片 -->
+  <view class="chapter">
+    <view class="chapter__head">
+      <text class="chapter__title">照片</text>
+      <text class="chapter__note">{{photos.length}}/{{maxPhotos}} · 点击可调整顺序</text>
+    </view>
+    <view class="paper paper--photos ll-fade-in">
+      <ll-photo-grid photos="{{photos}}" editable="{{true}}" max="{{maxPhotos}}" bind:add="onAddPhoto" bind:remove="onRemovePhoto" bind:move="onMovePhoto" />
+    </view>
+  </view>
+
+  <!-- 记录 -->
+  <view class="chapter">
+    <view class="chapter__head">
+      <text class="chapter__title">记录</text>
+      <text class="chapter__count">{{description.length}}/{{maxDescription}}</text>
+    </view>
+    <view class="paper paper--area">
+      <textarea
+        class="area"
+        placeholder="写点什么，留住这一次的所见所感"
+        placeholder-class="bar__placeholder"
+        value="{{description}}"
+        maxlength="{{maxDescription}}"
+        auto-height
+        show-confirm-bar="{{false}}"
+        data-field="description"
+        bindinput="onField"
+      ></textarea>
+    </view>
+  </view>
+
+  <!-- 标签 -->
+  <view class="chapter">
+    <view class="chapter__head">
+      <text class="chapter__title">标签</text>
+      <text class="chapter__note">{{tags.length}}/{{maxTags}}</text>
+    </view>
+    <view class="paper paper--tags">
+      <view class="tag" wx:for="{{tags}}" wx:key="*this">
+        <text>#{{item}}</text>
+        <view class="tag__close" hover-class="ll-press-down" data-index="{{index}}" bindtap="onRemoveTag">
+          <ll-icon name="close" size="10" color="#86868b" />
+        </view>
+      </view>
+      <input
+        wx:if="{{tags.length < maxTags}}"
+        class="tag-input"
+        placeholder="添加标签"
+        placeholder-class="bar__placeholder"
+        value="{{tagInput}}"
+        maxlength="12"
+        confirm-type="done"
+        data-field="tagInput"
+        bindinput="onField"
+        bindconfirm="onAddTag"
+      />
+    </view>
+  </view>
+
+  <!-- 评分 -->
+  <view class="chapter">
+    <view class="chapter__head">
+      <text class="chapter__title">个人感受</text>
+      <text class="chapter__note">可选</text>
+    </view>
+    <view class="paper paper--rating">
+      <view class="stars">
+        <view class="star" hover-class="ll-press-down" wx:for="{{stars}}" wx:key="*this" data-value="{{item}}" bindtap="onRating">
+          <ll-icon name="{{rating >= item ? 'star-fill' : 'star'}}" size="26" color="{{rating >= item ? '#ff9500' : '#d2d2d7'}}" />
+        </view>
+      </view>
+      <text wx:if="{{rating}}" class="stars__text">{{rating === 5 ? '不虚此行' : rating >= 4 ? '很喜欢' : rating >= 3 ? '值得一去' : '一般般'}}</text>
+      <text wx:else class="stars__hint">点亮星星，留下当时的感受</text>
+    </view>
+  </view>
+
+  <!-- 隐私 -->
+  <view class="chapter">
+    <view class="chapter__head">
+      <text class="chapter__title">谁可以看到</text>
+    </view>
+    <view class="paper privacy">
+      <view class="privacy__icon {{isPublic ? 'privacy__icon--on' : ''}}">
+        <ll-icon name="{{isPublic ? 'globe' : 'lock'}}" size="17" color="{{isPublic ? '#34c759' : '#6e6e73'}}" />
+      </view>
+      <view class="privacy__text">
+        <text class="privacy__title">{{isPublic ? '公开这条足迹' : '仅自己可见'}}</text>
+        <text class="privacy__desc">{{isPublic ? '其他人可以浏览这条足迹及其照片' : '足迹默认私密，只有你能看到'}}</text>
+      </view>
+      <switch checked="{{isPublic}}" color="#0071e3" bindchange="onPublicChange" />
+    </view>
+  </view>
+
+  <!-- 删除 -->
+  <view wx:if="{{editing}}" class="chapter">
+    <view class="chapter__head">
+      <text class="chapter__title">删除</text>
+    </view>
+    <view class="paper paper--danger">
+      <text class="danger__text">删除后，地点与照片会一并移除，且无法恢复。</text>
+      <ll-button type="danger" size="md" block bind:press="onDelete">删除这条足迹</ll-button>
+    </view>
+  </view>
+
+  <!-- 保存 -->
+  <view class="savebar">
+    <view class="savebar__inner">
+      <ll-button type="primary" size="lg" block loading="{{saving}}" bind:press="onSave">{{editing ? '保存修改' : '保存足迹'}}</ll-button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,23 @@
+<button
+  class="ll-btn ll-btn--{{type}} ll-btn--{{size}} {{block ? 'll-btn--block' : ''}} {{disabled || loading ? 'll-btn--disabled' : ''}}"
+  hover-class="{{disabled || loading ? '' : 'll-btn--hover'}}"
+  hover-start-time="0"
+  hover-stay-time="80"
+  disabled="{{disabled || loading}}"
+  open-type="{{openType}}"
+  form-type="{{formType}}"
+  bindtap="onTap"
+  bindchooseavatar="onNative"
+  bindopensetting="onNative"
+>
+  <view class="ll-btn__inner">
+    <view wx:if="{{loading}}" class="ll-btn__spinner"></view>
+    <ll-icon
+      wx:elif="{{icon}}"
+      name="{{icon}}"
+      size="{{iconSize}}"
+      color="{{type === 'primary' ? '#ffffff' : type === 'danger' ? '#ff3b30' : '#1d1d1f'}}"
+    />
+    <slot></slot>
+  </view>
+</button>

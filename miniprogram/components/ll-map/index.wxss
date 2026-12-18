@@ -1,0 +1,22 @@
+.ll-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ll-map__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ll-map__failed {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: var(--fs-md);
+  color: var(--ll-danger);
+}
